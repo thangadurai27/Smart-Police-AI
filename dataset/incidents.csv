@@ -1,0 +1,13 @@
+incident_text,image_edge_density,image_brightness,label
+Normal traffic movement near market area,0.15,0.62,0
+Two people arguing loudly in parking lot,0.28,0.58,1
+Possible theft report from local store,0.31,0.55,1
+Man carrying gun seen near school gate help needed,0.66,0.43,2
+Smoke and fire visible in apartment corridor,0.72,0.39,2
+Suspicious unattended bag at bus station,0.45,0.52,1
+Routine patrol no unusual activity,0.12,0.67,0
+Crowd panic after loud explosion sound,0.80,0.34,2
+Minor dispute between neighbors no injuries,0.22,0.61,0
+Threatening message received at office front desk,0.49,0.50,1
+Hostage situation reported inside bank,0.88,0.29,2
+Vehicle breakdown causing mild congestion,0.17,0.64,0

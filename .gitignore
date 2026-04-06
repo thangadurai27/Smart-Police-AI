@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.venv_spai/
+venv/
+.idea/
+.vscode/
+backend/.env
+backend/data/*.db
+*.log

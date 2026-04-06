@@ -1,0 +1,14 @@
+text,crime_type
+theft reported at night in house,Theft
+gold jewelry stolen from home,Theft
+unknown persons stole cash and valuables,Theft
+burglary reported in residential area,Theft
+armed robbery in bank with weapons,Robbery
+robbery near ATM by two suspects,Robbery
+gunpoint robbery reported in store,Robbery
+person attacked and murdered in street,Murder
+dead body found after violent attack,Murder
+intentional killing reported by witnesses,Murder
+car accident occurred on highway,Accident
+vehicle collision causing injuries,Accident
+road accident involving two cars,Accident

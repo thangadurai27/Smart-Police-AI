@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SMART POLICE AI - Premium Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="background-orb orb-a"></div>
+    <div class="background-orb orb-b"></div>
+
+    <main class="dashboard fade-in">
+        <header class="glass-card top-header">
+            <div class="brand">
+                <h1>SMART POLICE AI</h1>
+                <p>Premium Multi Modal Agentic Decision Support Dashboard</p>
+            </div>
+
+            <div class="status-strip">
+                <div class="status-chip">
+                    <span class="chip-label">Backend</span>
+                    <span id="backendStatus" class="chip-value">Checking...</span>
+                </div>
+                <div class="status-chip">
+                    <span class="chip-label">AI Active</span>
+                    <span id="aiStatus" class="chip-value">Checking...</span>
+                </div>
+                <div class="status-chip">
+                    <span class="chip-label">Response Time</span>
+                    <span id="responseStatus" class="chip-value">-- ms</span>
+                </div>
+            </div>
+        </header>
+
+        <section id="riskAlert" class="global-risk-alert" role="alert" aria-live="polite" hidden>
+            🔴 HIGH RISK ⚠️ Immediate escalation recommended.
+        </section>
+
+        <section id="riskPopup" class="risk-popup hidden" role="alertdialog" aria-modal="true" aria-labelledby="riskPopupTitle">
+            <div class="risk-popup-card">
+                <p class="risk-popup-tag">Critical Alert</p>
+                <h3 id="riskPopupTitle">High Risk Case Detected</h3>
+                <p id="riskPopupMessage" class="risk-popup-message">Immediate police escalation is recommended.</p>
+                <button id="dismissRiskPopup" class="action-btn btn-neon-blue risk-popup-btn" type="button">Acknowledge Alert</button>
+            </div>
+        </section>
+
+        <section class="grid-3">
+            <article id="firCard" class="glass-card panel-card">
+                <h2>🔍 FIR Analysis</h2>
+                <label for="firText">FIR Description</label>
+                <textarea id="firText" rows="9" placeholder="Enter FIR text to classify crime type and risk..."></textarea>
+                <div class="voice-row">
+                    <button id="micBtn" class="voice-btn" type="button" aria-label="Start voice input">
+                        <span class="mic-dot" aria-hidden="true"></span>
+                        <span id="micBtnLabel">Start Voice Input</span>
+                    </button>
+                    <p id="voiceStatus" class="voice-status">Tip: Click mic and speak FIR details clearly.</p>
+                </div>
+
+                <button id="analyzeFirBtn" class="action-btn btn-neon-blue" type="button">
+                    <span class="btn-label">Analyze FIR</span>
+                    <span class="spinner hidden" aria-hidden="true"></span>
+                </button>
+
+                <div class="badge-row">
+                    <span id="firRiskBadge" class="risk-badge risk-medium">🟡 Medium Risk</span>
+                </div>
+
+                <div id="firResult" class="result-box">Prediction results will appear here.</div>
+
+                <div class="confidence-section">
+                    <div class="confidence-header">
+                        <span>Confidence</span>
+                        <span id="firConfidenceLabel">0%</span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div id="firConfidenceBar" class="confidence-fill"></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="glass-card panel-card">
+                <h2>📸 Image Analysis</h2>
+                <label for="crimeImage">Upload Scene Image</label>
+                <div id="dropZone" class="drop-zone" tabindex="0">
+                    <p class="drop-main">Drag & drop image here</p>
+                    <p class="drop-sub">or click to browse files</p>
+                    <input id="crimeImage" type="file" accept="image/*" />
+                </div>
+                <p id="selectedFile" class="selected-file">No file selected</p>
+
+                <button id="analyzeImageBtn" class="action-btn btn-neon-green" type="button">
+                    <span class="btn-label">Analyze Image</span>
+                    <span class="spinner hidden" aria-hidden="true"></span>
+                </button>
+
+                <div id="imageResult" class="result-box">Image analysis details will appear here.</div>
+                <div id="annotatedPreviewWrap" class="annotated-preview hidden">
+                    <p class="preview-title">Annotated Detection Preview</p>
+                    <img id="annotatedPreview" alt="Annotated detection output" />
+                </div>
+            </article>
+
+            <article id="aiCard" class="glass-card panel-card">
+                <h2>🤖 AI Result Panel</h2>
+                <p class="panel-note">Uses Gemini to generate FIR short summary, key points, action plan, and risk.</p>
+
+                <button id="aiAnalysisBtn" class="action-btn btn-neon-purple" type="button">
+                    <span class="btn-label">Run AI Analysis</span>
+                    <span class="spinner hidden" aria-hidden="true"></span>
+                </button>
+
+                <div class="badge-row">
+                    <span id="aiRiskBadge" class="risk-badge risk-medium">🟡 Medium Risk</span>
+                    <span id="highRiskBadge" class="risk-badge risk-high" hidden>🔴 HIGH RISK ⚠️</span>
+                </div>
+
+                <div id="aiResult" class="result-box">AI summary will appear here.</div>
+
+                <div class="confidence-section">
+                    <div class="confidence-header">
+                        <span>Confidence</span>
+                        <span id="aiConfidenceLabel">0%</span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div id="aiConfidenceBar" class="confidence-fill"></div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="glass-card raw-card">
+            <h3>API Debug Response</h3>
+            <pre id="rawResult" class="raw-box">JSON response preview...</pre>
+        </section>
+
+        <section class="glass-card history-card">
+            <div class="history-head">
+                <h3>Case History Dashboard</h3>
+                <button id="historyRefreshBtn" class="action-btn btn-neon-blue history-refresh-btn" type="button">Refresh</button>
+            </div>
+            <div class="history-filters">
+                <input id="historySearch" type="text" placeholder="Search FIR text, crime type, or summary..." />
+                <select id="historyCrimeFilter">
+                    <option value="">All Crime Types</option>
+                    <option value="Theft">Theft</option>
+                    <option value="Robbery">Robbery</option>
+                    <option value="Murder">Murder</option>
+                    <option value="Accident">Accident</option>
+                </select>
+                <select id="historyRiskFilter">
+                    <option value="">All Risk Levels</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+            <p id="historyMeta" class="history-meta">Loading case history...</p>
+            <div id="historyList" class="history-list">
+                <p class="history-empty">No case history available yet.</p>
+            </div>
+        </section>
+
+        <section class="glass-card map-card">
+            <div class="map-head">
+                <h3>🗺 Crime Heatmap</h3>
+                <div class="map-actions">
+                    <button id="clearMapBtn" class="action-btn btn-neon-blue map-btn" type="button">Clear Markers</button>
+                </div>
+            </div>
+            <p id="mapStatus" class="map-status">No crime markers yet. Analyze an FIR to add location.</p>
+            <div class="legend-row">
+                <span class="legend-item"><span class="legend-dot dot-high"></span> High Risk</span>
+                <span class="legend-item"><span class="legend-dot dot-medium"></span> Medium Risk</span>
+                <span class="legend-item"><span class="legend-dot dot-low"></span> Low Risk</span>
+            </div>
+            <div id="crimeMap" class="crime-map" aria-label="Crime heatmap"></div>
+        </section>
+    </main>
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+    <script src="script.js"></script>
+</body>
+</html>
